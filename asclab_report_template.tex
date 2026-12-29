@@ -1,0 +1,164 @@
+%% ASCLab at RPI: technical and research report template
+%% Compile with pdfLaTeX, BibTeX, then pdfLaTeX twice. Overleaf does this for you: upload the whole folder.
+%% Fill in the block below, then replace the text from "Introduction" on.
+
+\documentclass[11pt,letterpaper]{article}
+
+%% ---------------- Fill in ----------------
+\newcommand{\ReportTitle}{Title of the technical report}
+\newcommand{\ReportSubtitle}{Subtitle or project name}            % leave empty if there is none
+\newcommand{\ReportNumber}{ASCLab-TR-2026-XX}
+\newcommand{\AuthorList}{Author One, Author Two, Sandeep K. Singh}
+\newcommand{\CorrespondingEmail}{rcsid@rpi.edu}
+\newcommand{\ReportDate}{\today}
+\newcommand{\Keywords}{cislunar SDA, trajectory optimization, CR3BP}
+\newcommand{\SponsorText}{This work was supported by the sponsor under grant number.}
+%% -----------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=30pt,headsep=26pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{stix2}                         % text and equations, the serif of the lab website
+\usepackage[scaled=.92]{helvet}            % headings
+\usepackage{microtype,graphicx,xcolor,booktabs,subcaption,enumitem,fancyhdr,titlesec,lastpage,tikz}
+\usepackage[labelfont={sf,bf,small,color=ASCblue},textfont={small},labelsep=quad,skip=8pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+%% Colors of asclabrpi.com
+\definecolor{ASCnavy}{HTML}{030818}
+\definecolor{ASCblue}{HTML}{1F66F5}
+\definecolor{ASCice}{HTML}{9CC2FF}
+\definecolor{ASCpanel}{HTML}{DCE7FF}
+\definecolor{ASCyellow}{HTML}{FFD53D}
+\hypersetup{colorlinks=true,linkcolor=ASCblue,citecolor=ASCblue,urlcolor=ASCblue,pdftitle={\ReportTitle},pdfauthor={\AuthorList}}
+
+%% Headings, lists and theorems
+\titleformat{\section}{\sffamily\bfseries\Large\color{ASCblue}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{ASCnavy}}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\color{ASCnavy}}{\thesubsubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt}{5pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 2pt}
+\linespread{1.06}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+%% \keyresult{...}: one highlighted finding, used once or twice in a report
+\newcommand{\keyresult}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}%
+  {\setlength{\fboxsep}{5pt}\colorbox{ASCyellow}{\sffamily\bfseries\small\color{ASCnavy}Key result}}\par\vspace{5pt}{\large #1\par}\end{minipage}\par\medskip}
+
+%% Header and footer
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{{\color{ASCblue}\hrule width\headwidth height .5pt\vskip 5pt}}
+\fancyhead[L]{\raisebox{-6pt}{\includegraphics[height=22pt]{logos/asclab-navy.png}}\hspace{10pt}\raisebox{-2pt}{\includegraphics[height=13pt]{logos/rpi-red.pdf}}}
+\fancyhead[R]{\sffamily\small\color{ASCnavy}\ReportNumber}
+\fancyfoot[L]{\sffamily\small\color{ASCnavy}\ReportTitle}
+\fancyfoot[R]{\sffamily\small\color{ASCnavy}\thepage\ of \pageref*{LastPage}}
+
+\begin{document}
+
+%% ---------------- Cover ----------------
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ASCnavy] (current page.south west) rectangle (current page.north east);
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \node[anchor=center] at ([xshift=-1.65in,yshift=3.05in]current page.south east) {\includegraphics[width=7.4in]{logos/cover-orbits.jpg}};
+  \end{scope}
+  \node[anchor=north west,inner sep=0] (lab) at ([xshift=.9in,yshift=-.85in]current page.north west) {\includegraphics[height=1.15in]{logos/asclab-white.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=.45in]lab.east) {\includegraphics[height=.62in]{logos/rpi-white.pdf}};
+  \node[anchor=north west,inner sep=0,text width=6.6in,align=left,text=white] at ([xshift=.9in,yshift=-2.75in]current page.north west) {%
+    {\sffamily\color{ASCice}\large \ReportNumber\par}\vspace{12pt}
+    {\sffamily\bfseries\fontsize{30}{35}\selectfont\spaceskip=.34em \ReportTitle\par}\vspace{8pt}
+    {\sffamily\Large\color{ASCice}\ReportSubtitle\par}\vspace{20pt}
+    {\large \AuthorList\par}\vspace{4pt}
+    {\normalsize\color{ASCpanel}\ReportDate\par}};
+  \node[anchor=south west,inner sep=0,text width=3.1in,align=left,text=ASCpanel] at ([xshift=.9in,yshift=.75in]current page.south west) {%
+    \small Advanced Space Concepts Laboratory\\ Department of Mechanical, Aerospace,\\ and Nuclear Engineering\\ Rensselaer Polytechnic Institute\\ Troy, NY 12180\\[5pt] \href{https://www.asclabrpi.com}{\color{ASCice}asclabrpi.com}};
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+
+%% ---------------- Abstract and contents ----------------
+\section*{Abstract}
+Write 150 to 250 words: the problem, the method, the main result with its number, and what it means. Leave out citations and undefined acronyms.
+
+{\sffamily\bfseries\small\color{ASCblue}Keywords}\quad \Keywords
+
+{\sffamily\bfseries\small\color{ASCblue}Correspondence}\quad \href{mailto:\CorrespondingEmail}{\CorrespondingEmail}
+
+{\sffamily\bfseries\small\color{ASCblue}Support}\quad \SponsorText
+
+\vspace{6pt}
+\tableofcontents
+\clearpage
+
+%% ---------------- Body ----------------
+\section{Introduction}
+State the problem and why it matters. Review earlier work and say what it leaves open. End with what this report contributes:
+\begin{itemize}
+  \item the first contribution, in one line;
+  \item the second contribution, in one line.
+\end{itemize}
+
+\section{Problem formulation}
+Define the frame, the units and the state before the first equation. In the circular restricted three-body problem \cite{szebehely1967theory}, for example, the motion in the rotating frame follows
+\begin{equation}
+  \ddot{x}-2\dot{y}=\frac{\partial\Omega}{\partial x},\qquad
+  \ddot{y}+2\dot{x}=\frac{\partial\Omega}{\partial y},\qquad
+  \ddot{z}=\frac{\partial\Omega}{\partial z},
+  \label{eq:cr3bp}
+\end{equation}
+with the pseudo-potential
+\begin{equation}
+  \Omega=\frac{1}{2}\left(x^2+y^2\right)+\frac{1-\mu}{r_1}+\frac{\mu}{r_2},
+  \label{eq:omega}
+\end{equation}
+where $\mu$ is the mass ratio and $r_1$ and $r_2$ are the distances to the Earth and the Moon.
+
+\section{Method}
+Describe the method so that a new student could repeat it. Give settings in a table such as Table~\ref{tab:settings}.
+
+\begin{table}[htb]
+  \centering\small
+  \caption{Simulation settings. Replace the values with your own.}
+  \label{tab:settings}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \sffamily\bfseries Parameter & \sffamily\bfseries Symbol & \sffamily\bfseries Value\\
+    \midrule
+    Earth-Moon mass ratio & $\mu$ & 0.01215\\
+    Integration tolerance & & $10^{-12}$\\
+    Number of runs & $N$ & value\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Results}
+Refer to every figure in the text. Figure~\ref{fig:example} is an example: text in a figure should be close to the size of the caption once printed.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=.86\linewidth]{figures/example.png}
+  \caption{Example figure. Low-thrust transfers from one L1 halo orbit (yellow) to the L2 halo family, colored by time of flight. The Moon is drawn at twice its size.}
+  \label{fig:example}
+\end{figure}
+
+\keyresult{State the main finding in one or two sentences, with its number and the conditions under which it holds.}
+
+\section{Conclusions}
+Summarize what was found, where it stops holding, and what comes next.
+
+\section*{Acknowledgments}
+\SponsorText\ Thank collaborators and data providers here.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
